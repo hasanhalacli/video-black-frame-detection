@@ -1,0 +1,35 @@
+# Black Frame Detection Configuration
+
+ffmpeg:
+  path: ffmpeg
+  ffprobe_path: ffprobe
+
+detection:
+  method: ffmpeg
+  min_duration: 0.1
+  max_duration: null
+  picture_black_ratio: 0.98
+  pixel_threshold: 0.10
+
+opencv:
+  luminance_threshold: 10.0
+  black_ratio_threshold: 0.98
+  sample_rate: 1.0
+
+llm:
+  enabled: false
+  provider: openai
+  model: gpt-4o
+  max_segments: 10
+  min_ad_score: 0.6
+
+export:
+  format: json
+  output_dir: ./output
+
+api:
+  host: 0.0.0.0
+  port: 8001
+
+logging:
+  level: INFO
